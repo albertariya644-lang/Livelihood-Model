@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Livestock Progress Tracker</title>
+<meta name="description" content="Multi-project progress tracker for FIA-led rural livelihood models, starting with the Breeding Buck Entrepreneur model.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--ink:#1c2457;--mut:#5d668f;--bg:#eef3f1;--card:#fff;--red:#d7352b;--gold:#f2a900;--leaf:#1f9d68;--sky:#2a8bd8;--r:18px}
+*{box-sizing:border-box}html,body{margin:0}body{font:15px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3,.big{font-family:'Bricolage Grotesque',Figtree,sans-serif;margin:0}h3{font-size:18px}
+header{position:relative;overflow:hidden;color:#fff;padding:22px 5vw 76px;background:linear-gradient(115deg,#1c2457,#6a2c91,#d7352b,#f2a900,#1f9d68);background-size:300% 300%;animation:flow 14s ease infinite}
+header i{position:absolute;border-radius:50%;background:rgba(255,255,255,.14);animation:fl 9s ease-in-out infinite}
+header i:nth-child(1){width:220px;height:220px;right:-40px;top:-70px}header i:nth-child(2){width:120px;height:120px;right:22%;bottom:-50px;animation-delay:-3s}header i:nth-child(3){width:70px;height:70px;left:40%;top:20px;animation-delay:-6s}
+@keyframes flow{50%{background-position:100% 50%}}@keyframes fl{50%{transform:translateY(22px) scale(1.08)}}@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.top{position:relative;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(24px,4.5vw,38px);font-weight:800;letter-spacing:-.5px}.sub{opacity:.92;margin:2px 0 0;font-size:14px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input,textarea{font:inherit;color:inherit}
+.b{border:0;border-radius:12px;padding:8px 14px;font-weight:600;cursor:pointer;background:#fff;color:var(--ink);transition:transform .15s}.b:hover{transform:translateY(-2px)}.b.p{background:var(--ink);color:#fff}.b.g{background:rgba(255,255,255,.2);color:#fff}.b.r{color:var(--red)}
+#ps{border:0;border-radius:12px;padding:8px 12px;font-weight:600;background:#fff;color:var(--ink)}
+.nav{position:relative;display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}.nav a{color:#fff;border:2px solid rgba(255,255,255,.45);border-radius:99px;padding:5px 14px;font-weight:600;text-decoration:none}.nav a.on{background:#fff;color:var(--ink);border-color:#fff}
+main{max-width:1240px;margin:-48px auto 40px;padding:0 4vw;position:relative}.pg{animation:rise .5s both}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center}.bar select,.bar input{background:#fff;border:2px solid #dfe6e3;border-radius:12px;padding:7px 12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.k{border-radius:var(--r);padding:16px;color:#fff;position:relative;overflow:hidden;box-shadow:0 8px 20px -10px rgba(28,36,87,.5);animation:rise .6s both;animation-delay:calc(var(--i)*70ms)}
+.k .e{position:absolute;right:8px;bottom:-6px;font-size:54px;opacity:.25}.k .big{font-size:34px;font-weight:800;line-height:1}.k small{display:block;margin-top:6px}
+.grid{display:grid;gap:14px;margin-top:14px;grid-template-columns:repeat(12,1fr)}
+.c{background:var(--card);border-radius:var(--r);padding:18px;box-shadow:0 6px 18px -12px rgba(28,36,87,.5);min-width:0;margin-bottom:14px}.grid .c{margin:0}
+.s4{grid-column:span 4}.s5{grid-column:span 5}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+@media(max-width:860px){.s4,.s5,.s7,.s8{grid-column:span 12}}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.sc,.pc{display:block;background:#fff;border-radius:var(--r);padding:16px;border-top:6px solid var(--c);box-shadow:0 6px 18px -12px rgba(28,36,87,.5);animation:rise .6s both;animation-delay:calc(var(--i)*70ms);color:inherit;text-decoration:none;transition:transform .2s}.pc:hover{transform:translateY(-4px)}
+.sh{display:flex;gap:10px;align-items:center;margin-bottom:8px}.sh .n{width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}.sh b{flex:1;line-height:1.2}.cv{font-size:12px;font-weight:700;color:var(--mut);text-align:right}
+.bl{display:flex;justify-content:space-between;font-size:13px;font-weight:600}.bt{height:12px;background:#eef3f1;border-radius:99px;overflow:hidden;margin:3px 0 9px}.bt i{display:block;height:100%;width:0;border-radius:99px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.ch{display:inline-block;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap}.cs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.pi{font-size:34px}.ringw{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.ring{width:150px;height:150px;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:14;stroke-linecap:round}.ring .t{stroke:#e8eeec}.ring .v{transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.ringn{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;font-weight:800}
+.pills{display:flex;flex-direction:column;gap:6px}.pill{display:flex;align-items:center;gap:8px;font-weight:600}.pill b{font-size:20px;font-family:'Bricolage Grotesque';min-width:28px}.dot{width:12px;height:12px;border-radius:50%}
+.cw{position:relative;height:260px}.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;padding:8px;color:var(--mut);font-weight:600;border-bottom:2px solid #eef3f1;white-space:nowrap}td{padding:6px 8px;border-bottom:1px solid #eef3f1;vertical-align:middle}.nw{white-space:nowrap}
+.hc{display:block;min-width:70px;text-align:center;border-radius:10px;padding:6px 4px;color:#fff;font-weight:700;font-size:13px;text-decoration:none;transition:transform .15s}.hc:hover{transform:scale(1.06)}
+.tl{border-left:4px solid #dfe6e3;margin-left:10px;padding-left:20px}.tg{position:relative;margin-bottom:20px}.tg:before{content:"";position:absolute;left:-32px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 2px var(--c)}
+.it{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:8px 12px;margin-top:6px;border-radius:12px;background:#f5f8f7;color:inherit;text-decoration:none;font-size:14px}.it:hover{background:#e9f0ee}.it span{color:var(--mut)}
+.al{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.al div{flex:1;min-width:200px;border-radius:14px;padding:12px 16px;color:#fff;font-weight:700}
+#ut{min-width:980px}#ut input,#ut select{border:2px solid #dfe6e3;border-radius:8px;padding:5px;background:#fff}#ut input[type=number]{width:72px}#ut input[type=date]{width:138px}#ut select{max-width:120px}
+#ut input:focus,#ut select:focus,input:focus,select:focus,textarea:focus,.b:focus-visible{outline:3px solid var(--sky);outline-offset:1px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.fg label,.sr{display:flex;gap:6px}.fg label{flex-direction:column;font-weight:600;font-size:13px}
+.fg input,.fg select,.sr input,textarea{border:2px solid #dfe6e3;border-radius:10px;padding:8px;width:100%;background:#fff}.sr{margin-bottom:6px}.ib{border:0;background:#eef3f1;border-radius:8px;cursor:pointer;padding:0 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}.err{color:var(--red);font-weight:600}.empty{text-align:center;color:var(--mut);padding:26px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,90px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;transition:transform .3s;z-index:60;max-width:92vw}#toast.on{transform:translate(-50%,0)}
+#gate{display:none;position:fixed;inset:0;z-index:50;place-items:center;padding:20px;background:linear-gradient(115deg,#1c2457,#6a2c91,#d7352b,#f2a900,#1f9d68);background-size:300% 300%;animation:flow 14s ease infinite}
+body.locked #gate{display:grid}body.locked header,body.locked main{display:none}
+#fG{display:flex;flex-direction:column;gap:12px;background:#fff;border-radius:24px;padding:30px;width:min(380px,100%);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}#fG label{display:flex;flex-direction:column;font-weight:600;font-size:13px;gap:3px}#fG input{border:2px solid #dfe6e3;border-radius:10px;padding:9px}
+#fG h2{font-size:26px}#fG p{margin:0;color:var(--mut)}#fG .lg{font-size:44px}#ge{color:var(--red);font-weight:600;min-height:20px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body class="locked">
+<div id="gate"><form id="fG"><div class="lg">🌾</div><h2>Livelihood Tracker</h2><p>Sign in to view the dashboard</p><label>User ID<input id="gu" autocomplete="username" required></label><label>Password<input id="gp" type="password" autocomplete="current-password" required></label><div id="ge" role="alert"></div><button class="b p">Sign in</button></form></div>
+<header><i></i><i></i><i></i>
+<div class="top"><div><h1>🌾 Livestock Progress Tracker</h1><p class="sub" id="syn"></p></div>
+<div class="btns"><select id="ps" aria-label="Project"></select><button class="b g" id="rf">↻ Refresh</button><button class="b g" id="lo">Log out</button></div></div>
+<nav class="nav" id="nav"></nav></header>
+<main id="app"></main><input type="file" id="file" accept=".json" hidden><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),K='fieldtracker.v2',COL=['#d7352b','#1f9d68','#2a8bd8','#f2a900','#d6409f','#6a2c91','#e8590c'];
+const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,8),pad=n=>String(n).padStart(2,'0'),num=v=>+v||0,nf=n=>num(n).toLocaleString('en-IN');
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ORD=['','1st','2nd','3rd','4th'];
+const STS={done:['Completed on time','#1f9d68','✔'],late:['Completed late','#e8590c','✔'],prog:['In progress','#2a8bd8','◔'],over:['Overdue','#d7352b','!'],up:['Upcoming','#8a94c7','○'],none:['Not planned','#c9d2cf','–']};
+const TPL={bbe:{name:'Breeding Buck Entrepreneur',icon:'🐐',unit:'Bucks',stages:['Identified','Trained','Buck procured','BSE certified','Service started','Self-sustaining']},
+ poultry:{name:'Backyard Poultry (MCU)',icon:'🐔',unit:'Birds',stages:['Identified','Trained','Shed ready','Stock placed','Production started']},
+ dairy:{name:'Dairy Entrepreneur',icon:'🐄',unit:'Cattle',stages:['Identified','Trained','Animals procured','Vaccinated & tagged','Milk sales started']},
+ custom:{name:'New livestock project',icon:'📌',unit:'Animals',stages:['Identified','Trained','Started']}};
+const mkp=(t,n)=>({id:uid(),name:n||t.name,icon:t.icon,unit:t.unit,stages:t.stages.map(x=>({id:uid(),name:x})),fias:[],cells:[]});
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(x){}S=S||{projects:[mkp(TPL.bbe)],active:''};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}};
+const P=()=>S.projects.find(p=>p.id===S.active)||S.projects[0];
+const U={mode:'fia',fia:'',stage:'',f:'',m:'e'};let ch={};
+const toast=(m,t=2400)=>{const x=$('#toast');x.textContent=m;x.classList.add('on');setTimeout(()=>x.classList.remove('on'),t)};
+const meta=p=>({id:p.id,name:p.name,icon:p.icon,unit:p.unit,stages:p.stages,fias:p.fias});
+const cm=p=>Object.fromEntries(p.cells.map(c=>[c.id,c]));
+const fn=(p,i)=>(p.fias.find(x=>x.id===i)||{}).name||'?',sn=(p,i)=>(p.stages.find(x=>x.id===i)||{}).name||'?';
+const FLD=['tm','tw','te','tf','ta','ad','ae','af','aa'],NUMS=['te','tf','ta','ae','af','aa'];
+/* dates and status */
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const due=c=>{if(!c.tm)return'';const[y,m]=c.tm.split('-').map(Number),l=new Date(y,m,0).getDate(),w=+c.tw||0;return c.tm+'-'+pad(w&&w<4?w*7:l)};
+const plabel=c=>c.tm?(c.tw?ORD[c.tw]+' week ':'')+MON[+c.tm.slice(5)-1]+' '+c.tm.slice(0,4):'No target week';
+const alabel=d=>d?(+d.slice(8))+' '+MON[+d.slice(5,7)-1]+' ('+ORD[Math.min(4,Math.ceil(+d.slice(8)/7))]+' week)':'';
+function st(c){const hT=c.tm||NUMS.slice(0,3).some(k=>c[k]),hA=c.ad||NUMS.slice(3).some(k=>c[k]);if(!hT&&!hA)return'none';const d=due(c);
+ if(c.ad&&num(c.ae)>=num(c.te))return d&&c.ad>d?'late':'done';
+ if(d&&d<today())return'over';return hA?'prog':'up'}
+function tot(p,sid,fi){const r={te:0,tf:0,ta:0,ae:0,af:0,aa:0};p.cells.forEach(c=>{if(c.sg===sid&&(!fi||c.fi===fi))NUMS.forEach(k=>r[k]+=num(c[k]))});return r}
+const cnt=(cs,s)=>cs.filter(c=>st(c)===s).length;
+const chip=s=>`<span class="ch" style="background:${STS[s][1]}">${STS[s][2]} ${STS[s][0]}</span>`;
+const bar=(l,a,t,c)=>`<div class="bl"><span>${l}</span><span>${nf(a)} / ${nf(t)}</span></div><div class="bt"><i style="background:${c}" data-w="${t?Math.min(100,a/t*100):a?100:0}"></i></div>`;
+const MET=p=>[['e','🧑‍🌾 Entrepreneurs','#d7352b'],['f','👨‍🌾 Farmers','#1f9d68'],['a','🐾 '+p.unit,'#2a8bd8']];
+const kpis=K=>`<div class="kpis">`+K.map((k,i)=>`<div class="k" style="--i:${i};background:linear-gradient(135deg,${COL[i%7]},${COL[(i+2)%7]})"><div class="big" data-to="${k[1]}" data-s="${k[3]||''}">0</div><small>${k[0]}</small><span class="e">${k[2]}</span></div>`).join('')+`</div>`;
+const fsel=p=>`<div class="bar"><select id="ff" aria-label="FIA">${'<option value="">All FIAs</option>'+p.fias.map(f=>`<option value="${f.id}"${U.f===f.id?' selected':''}>${e(f.name)}</option>`).join('')}</select></div>`;
+const noFia=p=>p.fias.length?'':`<div class="c empty">No FIAs yet. Open <a href="#setup">Setup</a> to add FIAs and check the stages.</div>`;
+/* pages */
+function overview(){const A=S.projects.map(p=>{const cs=p.cells.filter(c=>c.tm),dn=cnt(cs,'done')+cnt(cs,'late');return{p,n:cs.length,dn,ov:cnt(cs,'over'),t:tot(p,p.stages[0].id)}}),sum=f=>A.reduce((a,x)=>a+f(x),0);
+ return kpis([['Livestock projects',A.length,'🐐'],['FIAs',sum(x=>x.p.fias.length),'🏢'],['Milestones planned',sum(x=>x.n),'🎯'],['Completed',sum(x=>x.dn),'✅'],['Overdue',sum(x=>x.ov),'⏰']])+
+ `<div class="sg" style="margin-top:14px">`+A.map((x,i)=>{const p=x.p,t=x.t,M=MET(p);return`<a class="pc" href="#dash" data-p="${p.id}" style="--i:${i};--c:${COL[i%7]}"><div class="sh"><span class="pi">${p.icon}</span><div style="flex:1"><h3>${e(p.name)}</h3><small>${p.fias.length} FIAs · ${p.stages.length} stages</small></div></div>
+ <div class="cs">${x.dn?`<span class="ch" style="background:#1f9d68">✔ ${x.dn} done</span>`:''}${x.ov?`<span class="ch" style="background:#d7352b">! ${x.ov} overdue</span>`:''}<span class="ch" style="background:#8a94c7">${x.n} planned</span></div>
+ ${bar('Milestones completed',x.dn,x.n,COL[i%7])}<small>At "${e(p.stages[0].name)}" stage</small>${M.map(m=>bar(m[1],t['a'+m[0]],t['t'+m[0]],m[2])).join('')}</a>`}).join('')+`</div>`}
+function dash(p){if(!p.fias.length)return noFia(p);const F=U.f,cs=p.cells.filter(c=>(!F||c.fi===F)&&st(c)!=='none'&&c.tm),n=cs.length,dn=cnt(cs,'done')+cnt(cs,'late'),soon=new Date(Date.now()+14*864e5).toISOString().slice(0,10),ds=cs.filter(c=>['up','prog'].includes(st(c))&&due(c)<=soon).length,pc=n?Math.round(dn/n*100):0,t0=tot(p,p.stages[0].id,F);
+ return fsel(p)+kpis([['Milestones planned',n,'🎯'],['Completed',dn,'✅'],['Overdue',cnt(cs,'over'),'⏰'],['Due in 14 days',ds,'🗓'],['On-time rate',dn?Math.round(cnt(cs,'done')/dn*100):0,'⚡','%'],[sn(p,p.stages[0].id)+' (entrepreneurs)',t0.ae,'🧑‍🌾']])+
+ `<div class="grid"><section class="c s4"><h3>Milestone completion</h3><div class="ringw"><div style="position:relative;width:150px;height:150px"><svg class="ring" viewBox="0 0 150 150"><circle class="t" cx="75" cy="75" r="62"/><circle class="v" cx="75" cy="75" r="62" stroke="#1f9d68" stroke-dasharray="390" stroke-dashoffset="390" data-o="${390-390*pc/100}"/></svg><div class="ringn">${pc}%</div></div><div class="pills">${['done','late','prog','over','up'].map(s=>`<div class="pill"><i class="dot" style="background:${STS[s][1]}"></i><b>${cnt(cs,s)}</b>${STS[s][0]}</div>`).join('')}</div></div></section>
+ <section class="c s8"><h3>Target vs actual by stage</h3><div class="bar" style="margin:0 0 6px"><select id="um">${MET(p).map(m=>`<option value="${m[0]}"${U.m===m[0]?' selected':''}>${m[1]}</option>`).join('')}</select></div><div class="cw"><canvas id="c1"></canvas></div></section></div>
+ <h3 style="margin:18px 0 10px;color:var(--ink)">Stage-wise coverage <small style="font-weight:400;color:var(--mut)">each stage is counted on its own, never added across stages</small></h3><div class="sg">`+p.stages.map((s,i)=>{const t=tot(p,s.id,F),pv=i?tot(p,p.stages[i-1].id,F):null,sc=p.cells.filter(c=>c.sg===s.id&&(!F||c.fi===F)&&st(c)!=='none');
+ return`<div class="sc" style="--i:${i};--c:${COL[i%7]}"><div class="sh"><span class="n">${i+1}</span><b>${e(s.name)}</b>${pv&&pv.ae?`<span class="cv">${Math.round(t.ae/pv.ae*100)}%<br>of previous</span>`:''}</div>
+ <div class="cs">${['done','late','prog','over','up'].filter(k=>cnt(sc,k)).map(k=>`<span class="ch" style="background:${STS[k][1]}">${STS[k][2]} ${cnt(sc,k)}</span>`).join('')||'<small>No plan yet</small>'}</div>${MET(p).map(m=>bar(m[1],t['a'+m[0]],t['t'+m[0]],m[2])).join('')}</div>`}).join('')+`</div>`}
+function fias(p){if(!p.fias.length)return noFia(p);const M=cm(p);
+ return`<div class="c"><h3>FIA scorecard <small style="font-weight:400;color:var(--mut)">cell = actual / target entrepreneurs. Tap a cell to update.</small></h3><div class="tw"><table><thead><tr><th>FIA</th><th>Progress</th>${p.stages.map(s=>`<th>${e(s.name)}</th>`).join('')}</tr></thead><tbody>`+p.fias.map(f=>{const cs=p.stages.map(s=>M[f.id+s.id]).filter(c=>c&&c.tm),dn=cnt(cs,'done')+cnt(cs,'late');
+ return`<tr><td class="nw"><b>${e(f.name)}</b></td><td style="min-width:130px">${bar(dn+' of '+cs.length,dn,cs.length,'#1f9d68')}</td>`+p.stages.map(s=>{const c=M[f.id+s.id]||{},k=st(c);return`<td><a class="hc" href="#upd?f=${f.id}" style="background:${STS[k][1]}" title="${e(s.name)}: ${STS[k][0]}${c.tm?' · target '+plabel(c):''}">${k==='none'?'–':num(c.ae)+' / '+num(c.te)}</a></td>`}).join('')+`</tr>`}).join('')+`</tbody></table></div><div class="cs" style="margin-top:12px">${Object.keys(STS).map(chip).join('')}</div></div>`}
+function time(p){if(!p.fias.length)return noFia(p);const F=U.f,td=today(),its=p.cells.filter(c=>c.tm&&(!F||c.fi===F)).sort((a,b)=>due(a).localeCompare(due(b))||fn(p,a.fi).localeCompare(fn(p,b.fi))),g={};its.forEach(c=>{(g[c.tm+c.tw]=g[c.tm+c.tw]||[]).push(c)});
+ const soon=new Date(Date.now()+14*864e5).toISOString().slice(0,10),ov=its.filter(c=>st(c)==='over').length,ds=its.filter(c=>['up','prog'].includes(st(c))&&due(c)<=soon).length;
+ return fsel(p)+`<div class="al"><div style="background:#d7352b">⏰ ${ov} overdue milestones</div><div style="background:#2a8bd8">🗓 ${ds} due in next 14 days</div><div style="background:#1f9d68">✅ ${cnt(its,'done')+cnt(its,'late')} completed</div></div><div class="c">${its.length?`<div class="tl">`+Object.values(g).map(a=>{const col=a.some(c=>st(c)==='over')?'#d7352b':a.every(c=>['done','late'].includes(st(c)))?'#1f9d68':'#2a8bd8';
+ return`<div class="tg" style="--c:${col}"><h3>${plabel(a[0])} <small style="font-weight:400;color:var(--mut)">due ${due(a[0])}</small></h3>`+a.map(c=>`<a class="it" href="#upd?f=${c.fi}"><b>${e(fn(p,c.fi))}</b>${e(sn(p,c.sg))}${chip(st(c))}<span>🎯 ${nf(c.te)} / ${nf(c.tf)} / ${nf(c.ta)}</span><span>${c.ad?'✅ '+alabel(c.ad)+': ':'Actual: '}${nf(c.ae)} / ${nf(c.af)} / ${nf(c.aa)}</span></a>`).join('')+`</div>`}).join('')+`</div><small>Numbers are entrepreneurs / farmers / ${e(p.unit.toLowerCase())}</small>`:'<div class="empty">No target weeks set yet. Use the Update page to plan.</div>'}</div>`}
+const mopts=sel=>{const d=new Date();let o=[],h=false;for(let i=-2;i<14;i++){const x=new Date(d.getFullYear(),d.getMonth()+i,1),v=x.getFullYear()+'-'+pad(x.getMonth()+1);if(v===sel)h=true;o.push(`<option value="${v}"${v===sel?' selected':''}>${MON[x.getMonth()]} ${x.getFullYear()}</option>`)}
+ return`<option value="">–</option>`+(sel&&!h?`<option value="${sel}" selected>${sel}</option>`:'')+o.join('')};
+function urow(p,f,s,lab,M){const c=M[f+s]||{};const ni=k=>`<td><input type="number" min="0" data-k="${k}" value="${c[k]||''}"></td>`;
+ return`<tr data-f="${f}" data-s="${s}"><td class="nw"><b>${e(lab)}</b></td><td class="nw"><select data-k="tm">${mopts(c.tm)}</select> <select data-k="tw">${[0,1,2,3,4].map(i=>`<option value="${i}"${(c.tw||0)==i?' selected':''}>${i?ORD[i]+' week':'Whole month'}</option>`).join('')}</select></td>${ni('te')+ni('tf')+ni('ta')}<td><input type="date" data-k="ad" value="${c.ad||''}"></td>${ni('ae')+ni('af')+ni('aa')}<td>${chip(st(c))}</td></tr>`}
+function upd(p){if(!p.fias.length)return noFia(p);const q=new URLSearchParams(location.hash.split('?')[1]||'');if(q.get('f')&&p.fias.some(f=>f.id===q.get('f'))){U.fia=q.get('f');U.mode='fia'}
+ const fi=p.fias.some(f=>f.id===U.fia)?U.fia:p.fias[0].id,sg=p.stages.some(s=>s.id===U.stage)?U.stage:p.stages[0].id,M=cm(p),rows=U.mode==='fia'?p.stages.map(s=>urow(p,fi,s.id,s.name,M)):p.fias.map(f=>urow(p,f.id,sg,f.name,M));
+ return`<div class="c"><div class="bar"><select id="umode"><option value="fia"${U.mode==='fia'?' selected':''}>Update by FIA</option><option value="stage"${U.mode==='stage'?' selected':''}>Update by stage</option></select>${U.mode==='fia'?`<select id="ufia">${p.fias.map(f=>`<option value="${f.id}"${f.id===fi?' selected':''}>${e(f.name)}</option>`).join('')}</select>`:`<select id="ustg">${p.stages.map(s=>`<option value="${s.id}"${s.id===sg?' selected':''}>${e(s.name)}</option>`).join('')}</select><button class="b" id="ap">Copy first row's target week to all</button>`}</div>
+ <div class="tw"><table id="ut"><thead><tr><th></th><th>Target week</th><th>🧑‍🌾 Entrepr.</th><th>👨‍🌾 Farmers</th><th>🐾 ${e(p.unit)}</th><th>Actual date</th><th>🧑‍🌾 Entrepr.</th><th>👨‍🌾 Farmers</th><th>🐾 ${e(p.unit)}</th><th>Status</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
+ <p><small>Each stage holds its own numbers. A later stage can never be more than the stage before it (for example, certified bucks cannot exceed identified bucks).</small></p><div class="row"><button class="b p" id="us">Save changes</button><span class="err" id="ue"></span></div></div>`}
+const lrow=(id,v)=>`<div class="sr" data-id="${id}"><input value="${e(v)}"><button class="ib" data-up aria-label="Up">↑</button><button class="ib" data-dn aria-label="Down">↓</button><button class="ib" data-rm aria-label="Remove">✕</button></div>`;
+function setup(p){return`<div class="c"><h3>Project details</h3><div class="fg"><label>Project name<input id="sn" value="${e(p.name)}"></label><label>Icon (emoji)<input id="si" value="${e(p.icon)}" maxlength="4"></label><label>Animal unit (Bucks, Birds, Cattle…)<input id="su" value="${e(p.unit)}"></label></div></div>
+ <div class="c"><h3>Stages in order</h3><div id="sl">${p.stages.map(s=>lrow(s.id,s.name)).join('')}</div><button class="b" data-add="sl">＋ Add stage</button></div>
+ <div class="c"><h3>FIAs</h3><div id="fl">${p.fias.map(f=>lrow(f.id,f.name)).join('')}</div><textarea id="fb" rows="3" placeholder="Paste several FIA names, one per line"></textarea><div class="row"><button class="b" data-add="fl">＋ Add one</button><button class="b" id="fa">＋ Add pasted names</button></div></div>
+ <div class="row" style="margin:0 0 14px"><button class="b p" id="sp">Save project</button><span class="err" id="se"></span></div>
+ <div class="c"><h3>New project</h3><div class="fg"><label>Template<select id="nt"><option value="bbe">Breeding Buck Entrepreneur</option><option value="poultry">Backyard Poultry (MCU)</option><option value="dairy">Dairy Entrepreneur</option><option value="custom">Blank (3 stages)</option></select></label><label>Name (optional)<input id="nn"></label></div><div class="row"><button class="b p" id="np">Create project</button></div></div>
+ <div class="c"><h3>Data</h3><div class="row"><button class="b" id="csv">Export CSV</button><button class="b" id="json">Backup JSON</button><button class="b" id="imp">Restore JSON</button><button class="b r" id="dp">Delete this project</button></div></div>`}
+/* render */
+function render(){if(document.body.classList.contains('locked'))return;const p=P(),pg=(location.hash||'#overview').slice(1).split('?')[0],PG={overview,dash,fias,time,upd,setup},k=PG[pg]?pg:'overview';
+ if(!S.active)S.active=p.id;
+ $('#ps').innerHTML=S.projects.map(x=>`<option value="${x.id}"${x.id===p.id?' selected':''}>${x.icon} ${e(x.name)}</option>`).join('');
+ $('#nav').innerHTML=[['overview','🏠 Overview'],['dash','📊 Dashboard'],['fias','🏢 FIAs'],['time','🗓 Timeline'],['upd','✍ Update'],['setup','⚙ Setup']].map(n=>`<a href="#${n[0]}" class="${n[0]===k?'on':''}">${n[1]}</a>`).join('');
+ $('#app').innerHTML=`<div class="pg">${PG[k](p)}</div>`;post(k,p)}
+function post(k,p){document.querySelectorAll('[data-to]').forEach(el=>{const to=+el.dataset.to,t0=performance.now();(function f(t){const x=Math.min(1,(t-t0)/1000);el.textContent=Math.round(to*(1-Math.pow(1-x,3))).toLocaleString('en-IN')+(el.dataset.s||'');if(x<1)requestAnimationFrame(f)})(t0)});
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{document.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%');document.querySelectorAll('[data-o]').forEach(r=>r.style.strokeDashoffset=r.dataset.o)}));
+ if(k==='dash')charts(p)}
+function charts(p){if(typeof Chart==='undefined'||!$('#c1'))return;const m=U.m,T=p.stages.map(s=>tot(p,s.id,U.f)),col=MET(p).find(x=>x[0]===m)[2];ch.c1&&ch.c1.destroy();
+ ch.c1=new Chart($('#c1'),{type:'bar',data:{labels:p.stages.map(s=>s.name),datasets:[{label:'Target',data:T.map(t=>t['t'+m]),backgroundColor:'#c9d2f0',borderRadius:8},{label:'Actual',data:T.map(t=>t['a'+m]),backgroundColor:col,borderRadius:8}]},options:{maintainAspectRatio:false,animation:{duration:1200},plugins:{legend:{position:'bottom'}},scales:{y:{beginAtZero:true}}}})}
+/* sync */
+const API='/api/data',tk=()=>sessionStorage.getItem('lt.t')||'';const syn=m=>{$('#syn').textContent=m};let busy=0;
+async function api(body,quiet){try{const r=await fetch(API,{method:'POST',headers:{'x-token':tk()},body:JSON.stringify(body)});if(r.status===401){logout();return}const j=await r.json();if(!j.ok)throw 0;
+  (body.rows||[]).forEach(x=>delete x.pend);save();if(!quiet)await pull();return j}
+ catch(x){(body.rows||[]).forEach(r=>r.pend=true);save();syn('⚠ Offline: saved on this device, will retry');toast('Server not reachable. Saved on this device.')}}
+async function pull(){if(busy)return;busy=1;
+ try{const r=await fetch(API,{headers:{'x-token':tk()},cache:'no-store'});if(r.status===401){logout();return}const j=await r.json();if(!j.ok)throw 0;
+  const pend={};S.projects.forEach(p=>(p.cells||[]).filter(x=>x.pend).forEach(x=>(pend[p.id]=pend[p.id]||[]).push(x)));
+  const ps=j.projects.filter(p=>p.fias&&p.stages&&typeof p.stages[0]==='object');
+  if(!ps.length){setTimeout(()=>S.projects.forEach(p=>api({action:'saveEntries',projectId:p.id,project:meta(p),rows:p.cells})),0);return}
+  S.projects=ps.map(p=>({...p,cells:j.records.filter(x=>x.projectId===p.id).map(x=>{const{projectId,...o}=x;return o})}));
+  if(!S.projects.some(p=>p.id===S.active))S.active=S.projects[0].id;
+  Object.entries(pend).forEach(([id,rs])=>{const p=S.projects.find(x=>x.id===id);if(p){rs.forEach(x=>{const i=p.cells.findIndex(y=>y.id===x.id);i<0?p.cells.push(x):p.cells[i]=x});setTimeout(()=>api({action:'saveEntries',projectId:id,project:meta(p),rows:rs}),0)}});
+  save();if(!/^#(upd|setup)/.test(location.hash))render();syn('● Shared with all users · updated '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}))}
+ catch(x){syn('⚠ Cannot reach the server, showing last saved copy')}finally{busy=0}}
+/* actions */
+function chain(p,M,fi){let pv=null;for(const s of p.stages){const c=M[fi+s.id]||{};if(pv)for(const[k,l]of[['ae','entrepreneurs'],['af','farmers'],['aa',p.unit.toLowerCase()]])if(num(c[k])>num(pv.c[k]))return`${fn(p,fi)} · ${s.name}: ${num(c[k])} ${l} is more than ${num(pv.c[k])} in "${pv.s.name}". Later stages can only include those counted in the stage before.`;pv={c,s}}return''}
+async function saveUpd(){const p=P(),M=cm(p),mg={...M},rows=[],del=[],fs=new Set(),norm=c=>FLD.map(k=>c[k]||'').join('|');
+ document.querySelectorAll('#ut tbody tr').forEach(tr=>{const g=k=>tr.querySelector(`[data-k="${k}"]`).value,id=tr.dataset.f+tr.dataset.s,c={id,fi:tr.dataset.f,sg:tr.dataset.s,tm:g('tm'),tw:+g('tw')||0,ad:g('ad')};NUMS.forEach(k=>c[k]=num(g(k)));
+  const emp=!c.tm&&!c.ad&&NUMS.every(k=>!c[k]),old=M[id];
+  if(emp){if(old){delete mg[id];del.push(id);fs.add(c.fi)}}else if(!old||norm(old)!==norm(c)){mg[id]=c;rows.push(c);fs.add(c.fi)}});
+ for(const f of fs){const m=chain(p,mg,f);if(m){$('#ue').textContent=m;return}}
+ $('#ue').textContent='';if(!rows.length&&!del.length){toast('No changes to save');return}
+ p.cells=Object.values(mg);save();render();toast('Saved');
+ await Promise.all(del.map(id=>api({action:'deleteEntry',id},true)));if(rows.length)await api({action:'saveEntries',projectId:p.id,project:meta(p),rows},true);pull()}
+function readList(id){return[...document.querySelectorAll('#'+id+' .sr')].map(r=>({id:r.dataset.id||uid(),name:r.querySelector('input').value.trim()})).filter(x=>x.name)}
+async function saveSetup(){const p=P(),st_=readList('sl'),fi=readList('fl');if(!$('#sn').value.trim()||st_.length<2){$('#se').textContent='Add a project name and at least 2 stages.';return}
+ const ks=new Set(st_.map(x=>x.id)),kf=new Set(fi.map(x=>x.id)),gone=p.cells.filter(c=>!ks.has(c.sg)||!kf.has(c.fi));
+ if(gone.length&&!confirm(gone.length+' saved target/actual entries belong to removed stages or FIAs and will be deleted. Continue?'))return;
+ p.name=$('#sn').value.trim();p.icon=$('#si').value||'📌';p.unit=$('#su').value.trim()||'Animals';p.stages=st_;p.fias=fi;p.cells=p.cells.filter(c=>ks.has(c.sg)&&kf.has(c.fi));save();render();toast('Project saved');
+ await Promise.all(gone.map(c=>api({action:'deleteEntry',id:c.id},true)));await api({action:'saveProject',project:meta(p)})}
+const dl=(n,t,y)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:y}));a.download=n;a.click()};
+function csv(){const p=P(),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',h=['FIA','Stage','Target week','Due by','Target entrepreneurs','Target farmers','Target '+p.unit,'Actual date','Actual entrepreneurs','Actual farmers','Actual '+p.unit,'Status'];
+ dl(p.name+'.csv',[h.map(q).join(',')].concat(p.cells.map(c=>[fn(p,c.fi),sn(p,c.sg),plabel(c),due(c),c.te,c.tf,c.ta,c.ad,c.ae,c.af,c.aa,STS[st(c)][0]].map(q).join(','))).join('\n'),'text/csv')}
+function logout(){sessionStorage.removeItem('lt.t');location.reload()}
+document.addEventListener('click',ev=>{const t=ev.target.closest('button,a');if(!t)return;
+ if(t.dataset.p){S.active=t.dataset.p;save()}
+ const r=t.closest('.sr');if(r){if('rm' in t.dataset)r.remove();if('up' in t.dataset&&r.previousElementSibling)r.parentNode.insertBefore(r,r.previousElementSibling);if('dn' in t.dataset&&r.nextElementSibling)r.parentNode.insertBefore(r.nextElementSibling,r)}
+ if(t.dataset.add){$('#'+t.dataset.add).insertAdjacentHTML('beforeend',lrow('','')) ;$('#'+t.dataset.add).lastElementChild.querySelector('input').focus()}
+ const id=t.id;
+ if(id==='us')saveUpd();if(id==='sp')saveSetup();
+ if(id==='fa'){$('#fb').value.split('\n').map(x=>x.trim()).filter(Boolean).forEach(x=>$('#fl').insertAdjacentHTML('beforeend',lrow('',x)));$('#fb').value=''}
+ if(id==='ap'){const rs=[...document.querySelectorAll('#ut tbody tr')];rs.slice(1).forEach(x=>{x.querySelector('[data-k=tm]').value=rs[0].querySelector('[data-k=tm]').value;x.querySelector('[data-k=tw]').value=rs[0].querySelector('[data-k=tw]').value})}
+ if(id==='np'){const p=mkp(TPL[$('#nt').value],$('#nn').value.trim());S.projects.push(p);S.active=p.id;save();api({action:'saveProject',project:meta(p)},true);location.hash='#setup';render();toast('Project created. Add its FIAs below.')}
+ if(id==='csv')csv();if(id==='json')dl('tracker-backup.json',JSON.stringify(S),'application/json');if(id==='imp')$('#file').click();
+ if(id==='dp'){if(S.projects.length<2)return toast('Keep at least one project');const p=P();if(confirm('Delete "'+p.name+'" and all its data for everyone?')){S.projects=S.projects.filter(x=>x!==p);S.active=S.projects[0].id;save();render();api({action:'deleteProject',id:p.id})}}
+ if(id==='rf'){pull();toast('Refreshing')}if(id==='lo')logout()});
+document.addEventListener('change',ev=>{const t=ev.target,v=t.value;
+ if(t.id==='ps'){S.active=v;save();render()}else if(t.id==='ff'){U.f=v;render()}else if(t.id==='um'){U.m=v;render()}
+ else if(t.id==='umode'){U.mode=v;render()}else if(t.id==='ufia'){U.fia=v;render()}else if(t.id==='ustg'){U.stage=v;render()}});
+$('#file').onchange=async ev=>{try{const d=JSON.parse(await ev.target.files[0].text());if(!Array.isArray(d.projects)||typeof d.projects[0].stages[0]!=='object')throw 0;S=d;save();render();S.projects.forEach(p=>api({action:'saveEntries',projectId:p.id,project:meta(p),rows:p.cells},true));toast('Backup restored')}catch(x){toast('That file is not a tracker backup')}};
+window.addEventListener('hashchange',render);
+function unlock(){document.body.classList.remove('locked');render();pull();if(!window.tm)window.tm=setInterval(pull,30000)}
+if(tk())unlock();
+$('#fG').onsubmit=async ev=>{ev.preventDefault();const E=$('#ge');E.textContent='Checking…';let r,j;
+ try{r=await fetch(API,{method:'POST',body:JSON.stringify({action:'login',u:$('#gu').value,p:$('#gp').value})});
+  if(r.status===401){E.textContent='User ID or password is incorrect.';$('#gp').value='';return}
+  if(r.status===404){E.textContent='Server function not found (error 404). The "netlify" folder or package.json is probably missing in GitHub.';return}
+  j=await r.json();if(!j.token)throw 0}
+ catch(x){E.textContent=r?'The server replied with error '+r.status+'. Open your-site/api/data in the browser to see the reason.':'No internet connection to the site. Check your network and open the Netlify link, not the file.';return}
+ sessionStorage.setItem('lt.t',j.token);$('#gp').value='';E.textContent='';unlock()};
+</script></body></html>
