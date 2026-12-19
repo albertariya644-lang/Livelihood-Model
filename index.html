@@ -51,7 +51,6 @@ main{max-width:1240px;margin:-48px auto 40px;padding:0 4vw;position:relative}.pg
 body.locked #gate{display:grid}body.locked header,body.locked main{display:none}
 #fG{display:flex;flex-direction:column;gap:12px;background:#fff;border-radius:24px;padding:30px;width:min(380px,100%);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}#fG label{display:flex;flex-direction:column;font-weight:600;font-size:13px;gap:3px}#fG input{border:2px solid #dfe6e3;border-radius:10px;padding:9px}
 #fG h2{font-size:26px}#fG p{margin:0;color:var(--mut)}#fG .lg{font-size:44px}#ge{color:var(--red);font-weight:600;min-height:20px}
-.mrw{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.mrw label{display:flex;gap:5px;align-items:center;font-size:13px;font-weight:600}.mrw .mi,.mrw .mn{border:2px solid #dfe6e3;border-radius:10px;padding:8px;background:#fff}.mrw .mi{width:64px;text-align:center}.mrw .mn{flex:1;min-width:150px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body class="locked">
 <div id="gate"><form id="fG"><div class="lg">🌾</div><h2>Livelihood Tracker</h2><p>Sign in to view the dashboard</p><label>User ID<input id="gu" autocomplete="username" required></label><label>Password<input id="gp" type="password" autocomplete="current-password" required></label><div id="ge" role="alert"></div><button class="b p">Sign in</button></form></div>
@@ -66,30 +65,17 @@ const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 const uid=()=>Math.random().toString(36).slice(2,8),pad=n=>String(n).padStart(2,'0'),num=v=>+v||0,nf=n=>num(n).toLocaleString('en-IN');
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ORD=['','1st','2nd','3rd','4th'];
 const STS={done:['Completed on time','#1f9d68','✔'],late:['Completed late','#e8590c','✔'],prog:['In progress','#2a8bd8','◔'],over:['Overdue','#d7352b','!'],up:['Upcoming','#8a94c7','○'],none:['Not planned','#c9d2cf','–']};
-const DM=()=>[{k:'e',name:'Entrepreneurs',icon:'🧑‍🌾',on:true,ch:true},{k:'f',name:'Farmers',icon:'👨‍🌾',on:true,ch:true},{k:'a',name:'',icon:'🐾',on:true,ch:true}];
-const ICONS={'Animals':['🐐','🐑','🐄','🐃','🐖','🐔','🐓','🐣','🦆','🐇','🐝','🦃'],
-'Fisheries':['🐟','🐠','🎣','🦐','🦀','🐡','🌊','🛶'],
-'Crops & horticulture':['🌾','🥭','🍌','🍅','🍆','🥕','🌶️','🥔','🌽','🥥','🍋','🌻','🍄','🌱','🌿','🪴'],
-'People & groups':['🧑‍🌾','👨‍🌾','👩‍🌾','👥','👪','🤝','🧑‍🏫','👩‍⚕️','🧑‍💼'],
-'Farm & infrastructure':['🏠','🛖','🏭','🚜','💧','🚰','🪣','⛏️','🧱','☀️','⚡','🏞️'],
-'Health, finance & other':['💉','💊','🩺','🧪','💰','🏦','🪙','📚','📊','🚚','🛒','♻️','📌','🎯','✅']};
-const TPL={fish:{name:'Fisheries Entrepreneur',icon:'🐟',unit:'Ponds',stages:['Identified','Trained','Pond ready','Seed stocked','Harvest started']},
- horti:{name:'Horticulture / Orchard',icon:'🥭',unit:'Plants',stages:['Identified','Trained','Land prepared','Planted','Fruiting / harvest']},
- piggery:{name:'Piggery Entrepreneur',icon:'🐖',unit:'Pigs',stages:['Identified','Trained','Shed ready','Stock placed','Sales started']},
- duck:{name:'Duckery',icon:'🦆',unit:'Ducks',stages:['Identified','Trained','Shed ready','Stock placed','Production started']},
- sheep:{name:'Sheep Rearing',icon:'🐑',unit:'Sheep',stages:['Identified','Trained','Animals procured','Vaccinated & tagged','Sales started']},
- bbe:{name:'Breeding Buck Entrepreneur',icon:'🐐',unit:'Bucks',stages:['Identified','Trained','Buck procured','BSE certified','Service started','Self-sustaining']},
+const TPL={bbe:{name:'Breeding Buck Entrepreneur',icon:'🐐',unit:'Bucks',stages:['Identified','Trained','Buck procured','BSE certified','Service started','Self-sustaining']},
  poultry:{name:'Backyard Poultry (MCU)',icon:'🐔',unit:'Birds',stages:['Identified','Trained','Shed ready','Stock placed','Production started']},
  dairy:{name:'Dairy Entrepreneur',icon:'🐄',unit:'Cattle',stages:['Identified','Trained','Animals procured','Vaccinated & tagged','Milk sales started']},
  custom:{name:'New livestock project',icon:'📌',unit:'Animals',stages:['Identified','Trained','Started']}};
-const mkp=(t,n)=>({id:uid(),name:n||t.name,icon:t.icon,unit:t.unit,stages:t.stages.map(x=>({id:uid(),name:x})),fias:[],cells:[],mets:DM()});
+const mkp=(t,n)=>({id:uid(),name:n||t.name,icon:t.icon,unit:t.unit,stages:t.stages.map(x=>({id:uid(),name:x})),fias:[],cells:[]});
 let S;try{S=JSON.parse(localStorage.getItem(K))}catch(x){}S=S||{projects:[mkp(TPL.bbe)],active:''};
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}try{localStorage.setItem(K+'.m',JSON.stringify(Object.fromEntries(S.projects.map(p=>[p.id,p.mets]))))}catch(x){}};
-const LM=()=>{try{return JSON.parse(localStorage.getItem(K+'.m'))||{}}catch(x){return{}}};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}};
 const P=()=>S.projects.find(p=>p.id===S.active)||S.projects[0];
 const U={mode:'fia',fia:'',stage:'',f:'',m:'e'};let ch={};
 const toast=(m,t=2400)=>{const x=$('#toast');x.textContent=m;x.classList.add('on');setTimeout(()=>x.classList.remove('on'),t)};
-const meta=p=>({id:p.id,name:p.name,icon:p.icon,unit:p.unit,stages:p.stages,fias:p.fias,mets:p.mets});
+const meta=p=>({id:p.id,name:p.name,icon:p.icon,unit:p.unit,stages:p.stages,fias:p.fias});
 const cm=p=>Object.fromEntries(p.cells.map(c=>[c.id,c]));
 const fn=(p,i)=>(p.fias.find(x=>x.id===i)||{}).name||'?',sn=(p,i)=>(p.stages.find(x=>x.id===i)||{}).name||'?';
 const FLD=['tm','tw','te','tf','ta','ad','ae','af','aa'],NUMS=['te','tf','ta','ae','af','aa'];
@@ -99,17 +85,13 @@ const due=c=>{if(!c.tm)return'';const[y,m]=c.tm.split('-').map(Number),l=new Dat
 const plabel=c=>c.tm?(c.tw?ORD[c.tw]+' week ':'')+MON[+c.tm.slice(5)-1]+' '+c.tm.slice(0,4):'No target week';
 const alabel=d=>d?(+d.slice(8))+' '+MON[+d.slice(5,7)-1]+' ('+ORD[Math.min(4,Math.ceil(+d.slice(8)/7))]+' week)':'';
 function st(c){const hT=c.tm||NUMS.slice(0,3).some(k=>c[k]),hA=c.ad||NUMS.slice(3).some(k=>c[k]);if(!hT&&!hA)return'none';const d=due(c);
- const q=pk(c);if(c.ad&&num(c['a'+q])>=num(c['t'+q]))return d&&c.ad>d?'late':'done';
+ if(c.ad&&num(c.ae)>=num(c.te))return d&&c.ad>d?'late':'done';
  if(d&&d<today())return'over';return hA?'prog':'up'}
 function tot(p,sid,fi){const r={te:0,tf:0,ta:0,ae:0,af:0,aa:0};p.cells.forEach(c=>{if(c.sg===sid&&(!fi||c.fi===fi))NUMS.forEach(k=>r[k]+=num(c[k]))});return r}
 const cnt=(cs,s)=>cs.filter(c=>st(c)===s).length;
 const chip=s=>`<span class="ch" style="background:${STS[s][1]}">${STS[s][2]} ${STS[s][0]}</span>`;
 const bar=(l,a,t,c)=>`<div class="bl"><span>${l}</span><span>${nf(a)} / ${nf(t)}</span></div><div class="bt"><i style="background:${c}" data-w="${t?Math.min(100,a/t*100):a?100:0}"></i></div>`;
-const CLR={e:'#d7352b',f:'#1f9d68',a:'#2a8bd8'};
-const mets=p=>DM().map(d=>{const m={...d,...((p.mets||[]).find(x=>x.k===d.k)||{})};if(m.k==='a')m.name=p.unit||'Animals';return m});
-const en=p=>{const a=mets(p).filter(m=>m.on);return a.length?a:[mets(p)[0]]};
-const pk=c=>{const p=S.projects.find(p=>p.stages.some(s=>s.id===c.sg));return p?en(p)[0].k:'e'};
-const MET=p=>en(p).map(m=>[m.k,m.icon+' '+m.name,CLR[m.k]]);
+const MET=p=>[['e','🧑‍🌾 Entrepreneurs','#d7352b'],['f','👨‍🌾 Farmers','#1f9d68'],['a','🐾 '+p.unit,'#2a8bd8']];
 const kpis=K=>`<div class="kpis">`+K.map((k,i)=>`<div class="k" style="--i:${i};background:linear-gradient(135deg,${COL[i%7]},${COL[(i+2)%7]})"><div class="big" data-to="${k[1]}" data-s="${k[3]||''}">0</div><small>${k[0]}</small><span class="e">${k[2]}</span></div>`).join('')+`</div>`;
 const fsel=p=>`<div class="bar"><select id="ff" aria-label="FIA">${'<option value="">All FIAs</option>'+p.fias.map(f=>`<option value="${f.id}"${U.f===f.id?' selected':''}>${e(f.name)}</option>`).join('')}</select></div>`;
 const noFia=p=>p.fias.length?'':`<div class="c empty">No FIAs yet. Open <a href="#setup">Setup</a> to add FIAs and check the stages.</div>`;
@@ -119,12 +101,17 @@ function overview(){const A=S.projects.map(p=>{const cs=p.cells.filter(c=>c.tm),
  `<div class="sg" style="margin-top:14px">`+A.map((x,i)=>{const p=x.p,t=x.t,M=MET(p);return`<a class="pc" href="#dash" data-p="${p.id}" style="--i:${i};--c:${COL[i%7]}"><div class="sh"><span class="pi">${p.icon}</span><div style="flex:1"><h3>${e(p.name)}</h3><small>${p.fias.length} FIAs · ${p.stages.length} stages</small></div></div>
  <div class="cs">${x.dn?`<span class="ch" style="background:#1f9d68">✔ ${x.dn} done</span>`:''}${x.ov?`<span class="ch" style="background:#d7352b">! ${x.ov} overdue</span>`:''}<span class="ch" style="background:#8a94c7">${x.n} planned</span></div>
  ${bar('Milestones completed',x.dn,x.n,COL[i%7])}<small>At "${e(p.stages[0].name)}" stage</small>${M.map(m=>bar(m[1],t['a'+m[0]],t['t'+m[0]],m[2])).join('')}</a>`}).join('')+`</div>`}
-function dash(p){if(!p.fias.length)return noFia(p);const pm=en(p)[0],F=U.f,cs=p.cells.filter(c=>(!F||c.fi===F)&&st(c)!=='none'&&c.tm),n=cs.length,dn=cnt(cs,'done')+cnt(cs,'late'),soon=new Date(Date.now()+14*864e5).toISOString().slice(0,10),ds=cs.filter(c=>['up','prog'].includes(st(c))&&due(c)<=soon).length,pc=n?Math.round(dn/n*100):0,t0=tot(p,p.stages[0].id,F);
- return fsel(p)+kpis([['Milestones planned',n,'🎯'],['Completed',dn,'✅'],['Overdue',cnt(cs,'over'),'⏰'],['Due in 14 days',ds,'🗓'],['On-time rate',dn?Math.round(cnt(cs,'done')/dn*100):0,'⚡','%'],[sn(p,p.stages[0].id)+' ('+pm.name.toLowerCase()+')',t0['a'+pm.k],pm.icon]])+
+function dash(p){if(!p.fias.length)return noFia(p);const F=U.f,cs=p.cells.filter(c=>(!F||c.fi===F)&&st(c)!=='none'&&c.tm),n=cs.length,dn=cnt(cs,'done')+cnt(cs,'late'),soon=new Date(Date.now()+14*864e5).toISOString().slice(0,10),ds=cs.filter(c=>['up','prog'].includes(st(c))&&due(c)<=soon).length,pc=n?Math.round(dn/n*100):0,t0=tot(p,p.stages[0].id,F);
+ return fsel(p)+kpis([['Milestones planned',n,'🎯'],['Completed',dn,'✅'],['Overdue',cnt(cs,'over'),'⏰'],['Due in 14 days',ds,'🗓'],['On-time rate',dn?Math.round(cnt(cs,'done')/dn*100):0,'⚡','%'],[sn(p,p.stages[0].id)+' (entrepreneurs)',t0.ae,'🧑‍🌾']])+
  `<div class="grid"><section class="c s4"><h3>Milestone completion</h3><div class="ringw"><div style="position:relative;width:150px;height:150px"><svg class="ring" viewBox="0 0 150 150"><circle class="t" cx="75" cy="75" r="62"/><circle class="v" cx="75" cy="75" r="62" stroke="#1f9d68" stroke-dasharray="390" stroke-dashoffset="390" data-o="${390-390*pc/100}"/></svg><div class="ringn">${pc}%</div></div><div class="pills">${['done','late','prog','over','up'].map(s=>`<div class="pill"><i class="dot" style="background:${STS[s][1]}"></i><b>${cnt(cs,s)}</b>${STS[s][0]}</div>`).join('')}</div></div></section>
  <section class="c s8"><h3>Target vs actual by stage</h3><div class="bar" style="margin:0 0 6px"><select id="um">${MET(p).map(m=>`<option value="${m[0]}"${U.m===m[0]?' selected':''}>${m[1]}</option>`).join('')}</select></div><div class="cw"><canvas id="c1"></canvas></div></section></div>
  <h3 style="margin:18px 0 10px;color:var(--ink)">Stage-wise coverage <small style="font-weight:400;color:var(--mut)">each stage is counted on its own, never added across stages</small></h3><div class="sg">`+p.stages.map((s,i)=>{const t=tot(p,s.id,F),pv=i?tot(p,p.stages[i-1].id,F):null,sc=p.cells.filter(c=>c.sg===s.id&&(!F||c.fi===F)&&st(c)!=='none');
- return`<div class="sc" style="--i:${i};--c:${COL[i%7]}"><div class="sh"><span class="n">${i+1}</span><b>${e(s.name)}</b>${pv&&pv['a'+pm.k]?`<span class="cv">${Math.round(t['a'+pm.k]/pv['a'+pm.k]*100)}%<br>of previous</span>`:''}</div>
+ return`<div class="sc" style="--i:${i};--c:${COL[i%7]}"><div class="sh"><span class="n">${i+1}</span><b>${e(s.name)}</b>${pv&&pv.ae?`<span class="cv">${Math.round(t.ae/pv.ae*100)}%<br>of previous</span>`:''}</div>
  <div class="cs">${['done','late','prog','over','up'].filter(k=>cnt(sc,k)).map(k=>`<span class="ch" style="background:${STS[k][1]}">${STS[k][2]} ${cnt(sc,k)}</span>`).join('')||'<small>No plan yet</small>'}</div>${MET(p).map(m=>bar(m[1],t['a'+m[0]],t['t'+m[0]],m[2])).join('')}</div>`}).join('')+`</div>`}
-function fias(p){if(!p.fias.length)return noFia(p);const M=cm(p),pm=en(p)[0];
- return`<div class="c"><h3>FIA scorecard <small style="font-weight:400;color:var(--mut)">cell =
+function fias(p){if(!p.fias.length)return noFia(p);const M=cm(p);
+ return`<div class="c"><h3>FIA scorecard <small style="font-weight:400;color:var(--mut)">cell = actual / target entrepreneurs. Tap a cell to update.</small></h3><div class="tw"><table><thead><tr><th>FIA</th><th>Progress</th>${p.stages.map(s=>`<th>${e(s.name)}</th>`).join('')}</tr></thead><tbody>`+p.fias.map(f=>{const cs=p.stages.map(s=>M[f.id+s.id]).filter(c=>c&&c.tm),dn=cnt(cs,'done')+cnt(cs,'late');
+ return`<tr><td class="nw"><b>${e(f.name)}</b></td><td style="min-width:130px">${bar(dn+' of '+cs.length,dn,cs.length,'#1f9d68')}</td>`+p.stages.map(s=>{const c=M[f.id+s.id]||{},k=st(c);return`<td><a class="hc" href="#upd?f=${f.id}" style="background:${STS[k][1]}" title="${e(s.name)}: ${STS[k][0]}${c.tm?' · target '+plabel(c):''}">${k==='none'?'–':num(c.ae)+' / '+num(c.te)}</a></td>`}).join('')+`</tr>`}).join('')+`</tbody></table></div><div class="cs" style="margin-top:12px">${Object.keys(STS).map(chip).join('')}</div></div>`}
+function time(p){if(!p.fias.length)return noFia(p);const F=U.f,td=today(),its=p.cells.filter(c=>c.tm&&(!F||c.fi===F)).sort((a,b)=>due(a).localeCompare(due(b))||fn(p,a.fi).localeCompare(fn(p,b.fi))),g={};its.forEach(c=>{(g[c.tm+c.tw]=g[c.tm+c.tw]||[]).push(c)});
+ const soon=new Date(Date.now()+14*864e5).toISOString().slice(0,10),ov=its.filter(c=>st(c)==='over').length,ds=its.filter(c=>['up','prog'].includes(st(c))&&due(c)<=soon).length;
+ return fsel(p)+`<div class="al"><div style="background:#d7352b">⏰ ${ov} overdue milestones</div><div style="background:#2a8bd8">🗓 ${ds} due in next 14 days</div><div style="background:#1f9d68">✅ ${cnt(its,'done')+cnt(its,'late')} completed</div></div><div class="c">${its.length?`<div class="tl">`+Object.values(g).map(a=>{const col=a.some(c=>st(c)==='over')?'#d7352b':a.every(c=>['done','late'].includes(st(c)))?'#1f9d68':'#2a8bd8';
+ return`<div class="tg" style="--c:${col}"><h3>${plabel(a[0])} <small style="font-weight:400;color:var(--mut)">due ${due(a[0])}</small></h3>`+a.map(c=>`<a class="it" href="#upd?f=${c.fi}"><b>${e(fn(p,c.fi))}</b>${e(sn(p,c.sg))}${chip(st(c))}<span>🎯 ${nf(c.te)} / ${nf(c.tf)} / ${nf(c.ta)}</span><span>${c.ad?'✅ '+alabel(c.ad)+': ':'Actual: '}${nf(c.ae)} / ${nf(c.af)} / ${nf(c.aa)}</span></a>`).join('')+`</div>`}).join('')+`</div><small>Numbers are entrepreneurs / farmers / ${e(p.unit.toLowerCase())}</small>`:'<div class="empty">No target weeks set yet. Use the Update page to plan.</div>'}</div
